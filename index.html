@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Sanctuary - Get Premium Dresses</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Internal CSS -->
+    <style>
+        :root {
+            --primary: #ee9191;
+            --secondary: #f1cece;
+            --accent: #8b5a5a;
+        }
+        body {
+             font-family: 'Arial', sans-serif;
+              background-color: var(--secondary);
+             }
+        .hero {
+             background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover; height: 80vh; color: white;
+             }
+        .product-img { 
+            height: 250px;
+             object-fit: cover; 
+            }
+        .btn-add-cart { 
+            background: var(--primary); 
+            border: none;
+            color:red;
+         }
+        .btn-add-cart:hover { 
+            background: var(--accent); 
+            transform: translateY(-2px); 
+        }
+        .star-rating {
+             color: #f3c438; 
+            }
+        footer {
+             background: var(--accent); 
+             color: rgb(250, 245, 245); }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#">Style Sanctuary</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home"><u>Home</u></a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products"><u>Dresses</u></a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about"><u>About</u></a></li>
+                </ul>
+                <form class="d-flex me-3">
+                    <input class="form-control me-2" type="search" placeholder="Search dresses..." id="searchInput">
+                    <button class="btn btn-outline-secondary" type="submit">Search</button>
+                </form>
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#cartModal"><i class="bi bi-bag"></i> Cart (<span id="cartCount">0</span>)</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero d-flex align-items-center text-center text-white">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Discover Your Perfect Dress</h1>
+            <p class="lead mb-4">Elegant styles for every occasion. Shop the latest collection now.</p>
+            <a href="#products" class="btn btn-light btn-lg px-5 py-3 fs-5">Shop Collection</a>
+        </div>
+    </section>
+
+    <!-- Filters & Products -->
+    <section id="products" class="py-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-md-3">
+                    <h5>Filters</h5>
+                    <div class="mb-3">
+                        <h6>Size</h6>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="size-xs"> <label class="form-check-label">XS</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="size-s"> <label class="form-check-label">S</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="size-m"> <label class="form-check-label">M</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="size-l"> <label class="form-check-label">L</label></div>
+                    </div>
+                    <div>
+                        <h6>Color</h6>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="color-red"> <label class="form-check-label">Red</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="color-blue"> <label class="form-check-label">Blue</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="color-black"> <label class="form-check-label">Black</label></div>
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <div class="row g-4" id="productGrid">
+                        <!-- Products will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Shopping Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cartItems"></div>
+                    <div class="d-flex justify-content-between fs-5 fw-bold mt-3">
+                        <span>Total: $<span id="cartTotal">0</span></span>
+                        <button class="btn btn-success px-4" onclick="checkout()">Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container text-center">
+            <h2 class="mb-4">About Style Sanctuary</h2>
+            <p class="lead">Curated collection of timeless dresses for women. Fast shipping & easy returns if any issues.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center">
+        <p>&copy; 2025 Style Sanctuary. All rights reserved. | <a href="#" class="text-white">Privacy Policy</a></p>
+    </footer>
+
+    <!-- Bootstrap JS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS for Functionality -->
+    <script>
+        const products = [
+            { id: 1, name: 'Floral Midi Dress', price: 89, img: 'images.jpg',sizes: 'S,M,L', rating: 4.8 },
+            { id: 2, name: 'Elegant Black Gown', price: 149, img: 'black gown.jpg',sizes: 'M,L,XL', rating: 4.5 },
+            { id: 3, name: 'Summer Wrap Dress', price: 69, img: 'blue summer dress.jpg',sizes: 'XS,S,M', rating: 4.9 },
+            { id: 4, name: 'Red Cocktail Dress', price: 119, img: 'cocktail dress.jpg',sizes: 'S,L', rating: 4.7 },
+            { id: 5, name: 'Bohemian Maxi', price: 99, img: 'bohemian maxi.jpg',sizes: 'M,XL', rating: 4.6 },
+            { id: 6, name: 'Satin Dress', price: 79, img: 'satin dress.jpg',sizes: 'XS,M', rating: 4.9 }
+        ];
+
+        let cart = [];
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = products.map(p => `
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm">
+                        <img src="${p.img}" class="card-img-top product-img" alt="${p.name}">
+                        <div class="card-body">
+                            <h6 class="card-title">${p.name}</h6>
+                            <p class="text-muted mb-2">${p.sizes}</p>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fs-5 fw-bold text-primary">$${p.price}</span>
+                                <span class="star-rating">★${'★'.repeat(Math.floor(p.rating))}${p.rating % 1 ? '☆' : ''} (${p.rating})</span>
+                            </div>
+                            <button class="btn btn-add-cart w-100" onclick="addToCart(${p.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const cartItem = cart.find(item => item.id === id);
+            if (cartItem) {
+                cartItem.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartCount').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+            const cartItems = document.getElementById('cartItems');
+            cartItems.innerHTML = cart.map(item => `
+                <div class="d-flex align-items-center mb-3 p-3 border rounded">
+                    <img src="${item.img}" style="width:60px;height:60px;object-fit:cover;" class="me-3 rounded">
+                    <div class="flex-grow-1">
+                        <h6>${item.name}</h6>
+                        <p>$${item.price} x <input type="number" value="${item.qty}" min="1" onchange="updateQty(${item.id}, this.value)" class="form-control w-25 d-inline"> = $${(item.price * item.qty).toFixed(2)}</p>
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger" onclick="removeFromCart(${item.id})">Remove</button>
+                </div>
+            `).join('') || '<p>Your cart is empty.</p>';
+            document.getElementById('cartTotal').textContent = cart.reduce((sum, item) => sum + (item.price * item.qty), 0).toFixed(2);
+        }
+
+        function updateQty(id, qty) {
+            const item = cart.find(item => item.id === id);
+            if (item) item.qty = parseInt(qty);
+            updateCartUI();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function checkout() {
+            if (cart.length === 0) return alert('Cart is empty!');
+            alert(`Proceeding to checkout! Total: $${document.getElementById('cartTotal').textContent}. (Demo only)`);
+        }
+
+        // Search & Filter (basic)
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = products.filter(p => p.name.toLowerCase().includes(term));
+            // Re-render with filtered (simplified)
+            renderProducts(); // Full re-render for demo
+        });
+
+        // Init
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
